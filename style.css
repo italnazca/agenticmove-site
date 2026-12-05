@@ -38,3 +38,10 @@ summary{cursor:pointer;font-weight:600}
 footer{border-top:1px solid var(--border);color:var(--muted);font-size:14px}
 footer .in{padding-top:20px;padding-bottom:20px}
 @media (max-width:560px){h1{font-size:25px}.hero img{width:72px;height:72px}.shots{gap:8px}nav a{margin-left:10px}}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--primary);color:var(--card);display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:.5px}
+.app{display:flex;gap:18px;align-items:center;text-decoration:none;color:inherit}
+.app img{width:72px;height:72px;border-radius:18px;flex:none}
+.app h3{margin:0}
+.app p{margin:2px 0 0;color:var(--muted)}
+.app:hover h3{color:var(--primary)}
+.values{padding-left:20px}
