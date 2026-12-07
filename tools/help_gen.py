@@ -8,9 +8,10 @@ def ui(t):
     return f'<span class="ui">{t}</span>'
 
 def ph(caption, file=None):
-    """ช่องภาพหน้าจอ — file = ชื่อไฟล์ใน /slipstream/help/img/ (ยังไม่มี = กล่องว่าง)"""
-    if file and os.path.exists(os.path.join(SITE, 'slipstream/help/img', file)):
-        img = f'<img src="../img/{file}" alt="{caption}" loading="lazy">'
+    """ช่องภาพหน้าจอ — file = ชื่อไฟล์ใน /slipstream/help/img/<lang>/ (ยังไม่มีครบทั้งสองภาษา = กล่องว่าง)"""
+    # ภาพแยกภาษา: img/th/<file> และ img/en/<file> · @LANG@ ถูกแทนด้วยภาษาของหน้าใน page()
+    if file and all(os.path.exists(os.path.join(SITE, 'slipstream/help/img', l, file)) for l in ('th', 'en')):
+        img = f'<img src="../img/@LANG@/{file}" alt="{caption}" loading="lazy">'
     else:
         img = f'<div class="ph">{caption}</div>'
     return f'<figure>{img}<figcaption>{caption}</figcaption></figure>'
@@ -45,7 +46,7 @@ S.append(('start', '🚀', {
 <li>หน้าหลักแสดงยอดรวมทุกบัญชี รายรับ/รายจ่ายเดือนนี้ และรายการล่าสุด · ดูภาพรวมเพิ่มที่แท็บ {ui('สรุป')}</li>
 <li>สำรองข้อมูลเป็นระยะ เพราะข้อมูลอยู่ในเครื่องนี้เท่านั้น — ดู<a href="#backup">สำรองและกู้คืน</a></li>
 </ol>
-{shots(('หน้าหลัก', 'home.png'), ('ปุ่ม + ที่กางแล้ว', 'fab.png'))}
+{shots(('หน้าหลัก', 'home.jpg'), ('ปุ่ม + ที่กางแล้ว', 'fab.jpg'))}
 '''),
  'en': ('Getting started', f'''
 <p>SlipStream records income, expenses and transfers for each of your accounts. All data stays on this phone — the app does not use the internet.</p>
@@ -55,7 +56,7 @@ S.append(('start', '🚀', {
 <li>Home shows the total of all accounts, this month's income and expenses, and recent transactions · more in the {ui('Summary')} tab</li>
 <li>Back up regularly, because your data lives only on this phone — see <a href="#backup">Back up &amp; restore</a></li>
 </ol>
-{shots(('Home', 'home.png'), ('The + menu', 'fab.png'))}
+{shots(('Home', 'home.jpg'), ('The + menu', 'fab.jpg'))}
 '''),
 }))
 
@@ -73,7 +74,7 @@ S.append(('accounts', '🏦', {
 <div class="note"><strong>บัญชีที่เลิกใช้</strong>
 ไม่ควรย้ายรายการออก (ประวัติจะผิด) ให้โอนยอดคงเหลือออกจนเป็น 0 แล้วเก็บบัญชีไว้ เลื่อนลำดับไปไว้ท้ายสุดได้</div>
 <p class="meta">ทุกหน้าจอแสดงเลขบัญชีแค่ 4 หลักท้าย ยกเว้นช่องกรอกในหน้าแก้ไขบัญชี</p>
-{shots(('รายการบัญชี', 'accounts.png'), ('แก้ไขบัญชี', 'account-edit.png'))}
+{shots(('รายการบัญชี', 'accounts.jpg'), ('แก้ไขบัญชี', 'account-edit.jpg'))}
 '''),
  'en': ('Accounts', f'''
 <p>An account is where money sits. There are 6 types: bank/e-wallet, cash, credit card, investment, loan and other. They all work the same way — only the name and icon differ.</p>
@@ -88,7 +89,7 @@ This keeps your history correct. To delete one, move its transactions to another
 <div class="note"><strong>An account you no longer use</strong>
 Don't move its transactions away (the history would be wrong). Transfer the balance out until it is 0 and keep the account — you can move it to the end of the list.</div>
 <p class="meta">Screens show only the last 4 digits of account numbers, except the field in the account edit screen.</p>
-{shots(('Accounts', 'accounts.png'), ('Edit account', 'account-edit.png'))}
+{shots(('Accounts', 'accounts.jpg'), ('Edit account', 'account-edit.jpg'))}
 '''),
 }))
 
@@ -119,7 +120,7 @@ S.append(('add', '✍️', {
 </ul>
 <p><strong>โอนเงิน</strong> ไม่นับเป็นรายรับหรือรายจ่ายในสรุป และยอดรวมทุกบัญชีไม่เปลี่ยน</p>
 <p>แตะรายการในหน้าหลักหรือหน้ารายการเพื่อแก้ไขหรือลบ</p>
-{shots(('ฟอร์มรายจ่าย', 'expense-form.png'))}
+{shots(('ฟอร์มรายจ่าย', 'expense-form.jpg'))}
 '''),
  'en': ('Recording transactions', f'''
 <p>Tap {ui('+')} and always choose the type first: {ui('Add expense')} {ui('Add income')} or {ui('Transfer')} (between your own accounts).</p>
@@ -132,7 +133,7 @@ S.append(('add', '✍️', {
 </ul>
 <p>A <strong>transfer</strong> is not counted as income or expense in the summary, and the total of all accounts doesn't change.</p>
 <p>Tap a transaction on Home or in the list to edit or delete it.</p>
-{shots(('Expense form', 'expense-form.png'))}
+{shots(('Expense form', 'expense-form.jpg'))}
 '''),
 }))
 
@@ -151,7 +152,7 @@ S.append(('slipstream', '✨', {
 <div class="note"><strong>กันบันทึกซ้ำ</strong>
 ถ้าเลขอ้างอิงบนสลิปเคยบันทึกแล้ว หรือมีรายการยอด วันที่ และบัญชีตรงกัน แอปจะเตือนพร้อมชื่อไฟล์สลิปของรายการนั้นให้เทียบ</div>
 <p class="meta">ใช้รูปสลิปที่บันทึกจากแอปธนาคารโดยตรงจะอ่านได้แม่นที่สุด ส่วนที่อ่านไม่ได้แอปจะปล่อยว่างให้กรอกเอง ไม่เดา</p>
-{shots(('รายการสลิป', 'slip-list.png'), ('ฟอร์มที่เติมจากสลิป', 'slip-form.png'))}
+{shots(('หน้าอ่านสลิป', 'slip-list.jpg'), ('ฟอร์มที่เติมจากสลิป', 'slip-form.jpg'))}
 '''),
  'en': ('SlipStream — reading receipts', f'''
 <p>Pick a transfer receipt image from your banking app and SlipStream reads it and fills in the form. <strong>Everything is read on this phone; the image is never sent anywhere.</strong></p>
@@ -167,7 +168,7 @@ Reading from an image can go wrong — numbers, names or dates. Please check eve
 <div class="note"><strong>Duplicate warning</strong>
 If the receipt's reference number was recorded before, or a transaction has the same amount, date and account, the app warns you and shows that transaction's receipt file name so you can compare.</div>
 <p class="meta">Receipts saved directly from your banking app read best. Anything that can't be read is left empty for you to fill in — the app doesn't guess.</p>
-{shots(('Receipt list', 'slip-list.png'), ('Form filled from a receipt', 'slip-form.png'))}
+{shots(('Reading a receipt', 'slip-list.jpg'), ('Form filled from a receipt', 'slip-form.jpg'))}
 '''),
 }))
 
@@ -185,7 +186,7 @@ S.append(('statement', '🧾', {
 บัญชีชนิดบัตรเครดิต/เงินกู้ ยอดติดลบหรือ CR = เงินเข้า (ชำระ/คืนเงิน) · บัญชีอื่น ติดลบ = เงินออก · ทุกรายการตรวจและเลือกชนิดเองได้ก่อนบันทึก</div>
 <div class="note"><strong>ธนาคารเปลี่ยนหน้าตา statement</strong>
 กด {ui('สอนตำแหน่งใหม่')} ได้ตลอดเวลา ตำแหน่งเดิมยังใช้อยู่จนสอนใหม่สำเร็จ</div>
-{shots(('สอนตำแหน่ง', 'statement-teach.png'), ('ผลการตรวจ', 'statement-review.png'))}
+{shots(('สอนตำแหน่ง', 'statement-teach.jpg'), ('ผลการตรวจ', 'statement-review.jpg'))}
 '''),
  'en': ('Statement Check', f'''
 <p>Compare a statement PDF from your bank with what you recorded, line by line, to find transactions you forgot or whose date/amount differ. The file is read in memory only — it is not kept or sent anywhere.</p>
@@ -200,18 +201,18 @@ S.append(('statement', '🧾', {
 For credit card/loan accounts a negative amount or CR means money in (payment/refund) · for other accounts negative means money out · you can check and choose the type of every line before saving.</div>
 <div class="note"><strong>The bank changed its statement layout</strong>
 Tap {ui('Teach positions again')} at any time. The old positions keep working until the new ones are taught.</div>
-{shots(('Teaching positions', 'statement-teach.png'), ('Check result', 'statement-review.png'))}
+{shots(('Teaching positions', 'statement-teach.jpg'), ('Check result', 'statement-review.jpg'))}
 '''),
 }))
 
 S.append(('summary', '📊', {
  'th': ('สรุป', f'''
 <p>แท็บ {ui('สรุป')} แสดงรายรับ รายจ่าย และยอดคงเหลือตามช่วงเวลาที่เลือก เทียบกับช่วงก่อนหน้า แยกตามประเภท ผู้รับ/ผู้จ่าย และบัญชี · การโอนระหว่างบัญชีของคุณไม่ถูกนับเป็นรายรับหรือรายจ่าย</p>
-{shots(('หน้าสรุป', 'summary.png'))}
+{shots(('หน้าสรุป', 'summary.jpg'))}
 '''),
  'en': ('Summary', f'''
 <p>The {ui('Summary')} tab shows income, expenses and balances for the period you choose, compared with the previous period, by category, payee/payer and account · transfers between your own accounts are not counted as income or expense.</p>
-{shots(('Summary', 'summary.png'))}
+{shots(('Summary', 'summary.jpg'))}
 '''),
 }))
 
@@ -356,7 +357,7 @@ var s=document.getElementById('switch');s.addEventListener('click',function(){{s
 
 for lang in ('th', 'en'):
     with open(os.path.join(SITE, f'slipstream/help/{lang}/index.html'), 'w', encoding='utf8') as f:
-        f.write(page(lang))
+        f.write(page(lang).replace('@LANG@', lang))
 
 # /slipstream/help/ → เลือกภาษาตามเครื่อง (ส่ง #หัวข้อ ต่อไปด้วย)
 with open(os.path.join(SITE, 'slipstream/help/index.html'), 'w', encoding='utf8') as f:

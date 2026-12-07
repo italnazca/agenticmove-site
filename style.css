@@ -63,6 +63,7 @@ footer .in{padding-top:20px;padding-bottom:20px}
 .shot{display:flex;gap:14px;overflow-x:auto;margin:14px 0;padding-bottom:4px}
 .shot figure{margin:0;flex:none;width:200px}
 .shot img,.shot .ph{width:200px;aspect-ratio:9/19.5;border-radius:16px;border:1px solid var(--border);object-fit:cover;background:var(--card)}
+.shot img{aspect-ratio:auto;height:auto}
 .shot .ph{display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:12px}
 .shot figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 .ui{background:var(--primary-soft);color:var(--primary);border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap}
