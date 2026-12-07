@@ -45,3 +45,28 @@ footer .in{padding-top:20px;padding-bottom:20px}
 .app p{margin:2px 0 0;color:var(--muted)}
 .app:hover h3{color:var(--primary)}
 .values{padding-left:20px}
+/* ---------- Help (/slipstream/help/) ---------- */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px;padding:0;list-style:none}
+.toc a{display:inline-block;border:1px solid var(--border);background:var(--card);border-radius:999px;padding:4px 14px;text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--primary)}
+.help section.topic{scroll-margin-top:12px;border-left:4px solid transparent;padding-left:14px;margin-left:-18px;border-radius:4px}
+.help section.topic:target{border-left-color:var(--primary);animation:helpflash 1.6s ease-out 2}
+@keyframes helpflash{0%{background:var(--primary-soft)}100%{background:transparent}}
+.help h2{display:flex;align-items:center;gap:10px}
+.help h2 .anchor{font-size:16px;text-decoration:none;color:var(--muted);opacity:.6}
+.help h2 .ico{width:34px;height:34px;border-radius:10px;background:var(--primary-soft);display:grid;place-items:center;font-size:18px;flex:none}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:2px 0 8px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--card);display:grid;place-items:center;font-weight:700;font-size:14px}
+.note{background:var(--card);border:1px solid var(--border);border-left:4px solid #c98a00;border-radius:12px;padding:10px 16px;margin:14px 0}
+.note strong:first-child{display:block}
+.shot{display:flex;gap:14px;overflow-x:auto;margin:14px 0;padding-bottom:4px}
+.shot figure{margin:0;flex:none;width:200px}
+.shot img,.shot .ph{width:200px;aspect-ratio:9/19.5;border-radius:16px;border:1px solid var(--border);object-fit:cover;background:var(--card)}
+.shot .ph{display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;padding:12px}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.ui{background:var(--primary-soft);color:var(--primary);border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap}
+.totop{display:block;text-align:right;font-size:14px;margin-top:8px}
+table.tiers{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+table.tiers th,table.tiers td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left;vertical-align:top}
+table.tiers th{color:var(--muted);font-weight:600}

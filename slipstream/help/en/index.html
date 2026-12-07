@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help — SlipStream</title>
+<meta name="description" content="How to use SlipStream, topic by topic · the ? button in the app opens the topic for that screen">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" hreflang="th" href="/slipstream/help/th/">
+</head>
+<body class="help" id="top">
+<!-- สร้างจาก help_gen.py — anchor ของแต่ละหัวข้อเป็นสัญญากับแอป (HelpLinks) ห้ามเปลี่ยนชื่อ -->
+<header class="top"><div class="in">
+  <a class="brand" href="/slipstream/"><img src="/img/icon.png" alt="">SlipStream</a>
+  <nav><a href="/slipstream/">App</a><a href="/slipstream/help/en/" aria-current="page">Help</a><a href="/slipstream/privacy/">Privacy</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="lang"><a id="switch" href="/slipstream/help/th/">ไทย</a></div>
+<h1>Help</h1>
+<p class="lead">How to use SlipStream, topic by topic · the ? button in the app opens the topic for that screen</p>
+<ul class="toc"><li><a href="#start">🚀 Getting started</a></li><li><a href="#accounts">🏦 Accounts</a></li><li><a href="#categories">🏷️ Categories</a></li><li><a href="#add">✍️ Recording transactions</a></li><li><a href="#slipstream">✨ SlipStream — reading receipts</a></li><li><a href="#statement">🧾 Statement Check</a></li><li><a href="#summary">📊 Summary</a></li><li><a href="#backup">💾 Back up & restore</a></li><li><a href="#lock">🔒 App lock</a></li><li><a href="#plans">⭐ Plans</a></li><li><a href="#faq">❓ Frequently asked questions</a></li><li><a href="#contact">✉️ Contact</a></li></ul>
+<section class="topic" id="start"><h2><span class="ico">🚀</span>Getting started<a class="anchor" href="#start" aria-label="link">#</a></h2>
+<p>SlipStream records income, expenses and transfers for each of your accounts. All data stays on this phone — the app does not use the internet.</p>
+<ol class="steps">
+<li>Set up your accounts first (bank, cash, credit card, …) in <span class="ui">Settings › Accounts</span> with their opening balances — see <a href="#accounts">Accounts</a></li>
+<li>Tap the <span class="ui">+</span> button at the bottom right and choose: <span class="ui">Add expense</span> <span class="ui">Add income</span> <span class="ui">Transfer</span> <span class="ui">Statement Check</span> or <span class="ui">SlipStream</span> (read a receipt)</li>
+<li>Home shows the total of all accounts, this month's income and expenses, and recent transactions · more in the <span class="ui">Summary</span> tab</li>
+<li>Back up regularly, because your data lives only on this phone — see <a href="#backup">Back up &amp; restore</a></li>
+</ol>
+<div class="shot"><figure><div class="ph">Home</div><figcaption>Home</figcaption></figure><figure><div class="ph">The + menu</div><figcaption>The + menu</figcaption></figure></div>
+<a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="accounts"><h2><span class="ico">🏦</span>Accounts<a class="anchor" href="#accounts" aria-label="link">#</a></h2>
+<p>An account is where money sits. There are 6 types: bank/e-wallet, cash, credit card, investment, loan and other. They all work the same way — only the name and icon differ.</p>
+<ol class="steps">
+<li>Go to <span class="ui">Settings › Accounts</span> and tap <span class="ui">+ Add</span></li>
+<li>Choose the type, a name and the <strong>opening balance</strong> (what the account held when you start using the app) · <strong>enter debts such as a credit card or loan as a negative amount</strong></li>
+<li>Bank/provider and account number are optional · enter the full number, part of it (e.g. the last 4 digits) or nothing — the app fills in missing digits from receipts you save</li>
+</ol>
+<p><strong>Balance</strong> = opening balance + income + transfers in − expenses − transfers out. It is always calculated from your transactions, so edits show up immediately.</p>
+<div class="note"><strong>An account with transactions can't be deleted</strong>
+This keeps your history correct. To delete one, move its transactions to another account one at a time in the edit form (the "can't delete" box links to that account's transactions). Once it is empty you can delete it.</div>
+<div class="note"><strong>An account you no longer use</strong>
+Don't move its transactions away (the history would be wrong). Transfer the balance out until it is 0 and keep the account — you can move it to the end of the list.</div>
+<p class="meta">Screens show only the last 4 digits of account numbers, except the field in the account edit screen.</p>
+<div class="shot"><figure><div class="ph">Accounts</div><figcaption>Accounts</figcaption></figure><figure><div class="ph">Edit account</div><figcaption>Edit account</figcaption></figure></div>
+<a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="categories"><h2><span class="ico">🏷️</span>Categories<a class="anchor" href="#categories" aria-label="link">#</a></h2>
+<p>Categories (food, utilities, health, salary, …) are one list shared by income and expenses. Manage them in <span class="ui">Settings › Categories</span>.</p>
+<div class="note"><strong>A category with transactions can't be deleted</strong>
+Same rule as accounts: change the category of its transactions one at a time first, then delete it.</div>
+<p>Rename payees/payers or merge duplicates in <span class="ui">Settings › Payees &amp; payers</span>.</p>
+<a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="add"><h2><span class="ico">✍️</span>Recording transactions<a class="anchor" href="#add" aria-label="link">#</a></h2>
+<p>Tap <span class="ui">+</span> and always choose the type first: <span class="ui">Add expense</span> <span class="ui">Add income</span> or <span class="ui">Transfer</span> (between your own accounts).</p>
+<ul>
+<li><strong>Payee/payer</strong>: names you used before are suggested as you type · pick one and the item name and category from last time are filled in — change them before saving if needed · new names are saved straight away</li>
+<li><strong>Item</strong> e.g. coffee, chicken rice — makes history easier to read</li>
+<li><strong>Date</strong> defaults to today; change it if needed</li>
+<li><strong>Receipt file</strong>: choose a file and the app keeps only its <em>file name</em> so you can find it later — the image is not copied into the app</li>
+<li><strong>Note</strong>: several lines are fine</li>
+</ul>
+<p>A <strong>transfer</strong> is not counted as income or expense in the summary, and the total of all accounts doesn't change.</p>
+<p>Tap a transaction on Home or in the list to edit or delete it.</p>
+<div class="shot"><figure><div class="ph">Expense form</div><figcaption>Expense form</figcaption></figure></div>
+<a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="slipstream"><h2><span class="ico">✨</span>SlipStream — reading receipts<a class="anchor" href="#slipstream" aria-label="link">#</a></h2>
+<p>Pick a transfer receipt image from your banking app and SlipStream reads it and fills in the form. <strong>Everything is read on this phone; the image is never sent anywhere.</strong></p>
+<ol class="steps">
+<li>Tap <span class="ui">+</span> › <span class="ui">SlipStream</span> · the first time, <span class="ui">Choose folder</span> where your receipts are saved (e.g. the folder your banking app saves images to)</li>
+<li>Receipts you haven't recorded yet are listed; tap one to read it</li>
+<li>The type comes from the account numbers on the receipt: your account sends = expense · receives = income · both = transfer</li>
+<li>Check every field. If something is wrong, <strong>tap a text box on the image</strong> to choose the right value, then tap <span class="ui">Save</span> — nothing is saved until you do</li>
+</ol>
+<p><strong>It learns from what you confirm</strong>: next time the same account number appears, the payee, item and category you saved last are filled in, and the line layout of each receipt style is remembered.</p>
+<div class="note"><strong>Duplicate warning</strong>
+If the receipt's reference number was recorded before, or a transaction has the same amount, date and account, the app warns you and shows that transaction's receipt file name so you can compare.</div>
+<p class="meta">Receipts saved directly from your banking app read best. Anything that can't be read is left empty for you to fill in — the app doesn't guess.</p>
+<div class="shot"><figure><div class="ph">Receipt list</div><figcaption>Receipt list</figcaption></figure><figure><div class="ph">Form filled from a receipt</div><figcaption>Form filled from a receipt</figcaption></figure></div>
+<a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="statement"><h2><span class="ico">🧾</span>Statement Check<a class="anchor" href="#statement" aria-label="link">#</a></h2>
+<p>Compare a statement PDF from your bank with what you recorded, line by line, to find transactions you forgot or whose date/amount differ. The file is read in memory only — it is not kept or sent anywhere.</p>
+<ol class="steps">
+<li>Tap <span class="ui">+</span> › <span class="ui">Statement Check</span>, choose the account, then <span class="ui">Choose statement PDF</span> · password-protected files ask for the password each time (it is not stored)</li>
+<li><strong>The first time for each account</strong>, teach 3 positions on the first transaction: tap the <strong>date</strong> › the <strong>balance</strong> (credit cards without a balance: tap the <strong>amount</strong>) › the <strong>details</strong> · tap again if you miss, then <span class="ui">Next</span> / <span class="ui">Start check</span></li>
+<li>Every line is read and summarised: <span class="ui">Match</span> <span class="ui">To check</span> <span class="ui">Missing</span> <span class="ui">Only in app</span></li>
+<li>Go through the lines: <span class="ui">Record it</span> (opens a form with the account, amount and date filled in) · <span class="ui">Record as transfer</span> (e.g. a card payment from another account) · <span class="ui">Skip</span> · <span class="ui">It's fine</span></li>
+</ol>
+<p>The app remembers which payee/payer each description belongs to, so matching lines next time are filled in like receipts.</p>
+<div class="note"><strong>Minus signs on credit cards</strong>
+For credit card/loan accounts a negative amount or CR means money in (payment/refund) · for other accounts negative means money out · you can check and choose the type of every line before saving.</div>
+<div class="note"><strong>The bank changed its statement layout</strong>
+Tap <span class="ui">Teach positions again</span> at any time. The old positions keep working until the new ones are taught.</div>
+<div class="shot"><figure><div class="ph">Teaching positions</div><figcaption>Teaching positions</figcaption></figure><figure><div class="ph">Check result</div><figcaption>Check result</figcaption></figure></div>
+<a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="summary"><h2><span class="ico">📊</span>Summary<a class="anchor" href="#summary" aria-label="link">#</a></h2>
+<p>The <span class="ui">Summary</span> tab shows income, expenses and balances for the period you choose, compared with the previous period, by category, payee/payer and account · transfers between your own accounts are not counted as income or expense.</p>
+<div class="shot"><figure><div class="ph">Summary</div><figcaption>Summary</figcaption></figure></div>
+<a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="backup"><h2><span class="ico">💾</span>Back up & restore<a class="anchor" href="#backup" aria-label="link">#</a></h2>
+<p>Your data lives only on this phone; the app does not back up to the cloud. <strong>Back up regularly</strong> in <span class="ui">Settings › Back up &amp; restore data</span> (the top item — its colour shows how long ago you last backed up).</p>
+<ol class="steps">
+<li>Choose whether to include settings (appearance, language, currency symbol)</li>
+<li>Optionally set a password for the file</li>
+<li>Tap back up now and choose where to save the <code>.ssbackup</code> file · share it to your Drive, LINE or email to keep a copy off the phone</li>
+</ol>
+<div class="note"><strong>Password</strong>
+No password = anyone with the file can read your financial data · forget the password = the file can't be restored, and nobody can recover it for you.</div>
+<p><strong>Restore</strong> <strong>replaces all financial data</strong> on the phone with the file's data (nothing is merged) · the whole file is checked first and nothing is restored if any part is wrong · you confirm twice · the last restore can be undone.</p>
+<p class="meta">Backups contain no receipt images, no app-lock PIN and no plan/purchase data (plans are restored through Google Play).</p>
+<a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="lock"><h2><span class="ico">🔒</span>App lock<a class="anchor" href="#lock" aria-label="link">#</a></h2>
+<p>Set a 6-digit PIN and unlock with your phone's fingerprint/face in <span class="ui">Settings › App lock</span> · the app locks when you leave it (windows the app opens itself, such as choosing a file or sharing, don't count).</p>
+<div class="note"><strong>Forgot your PIN</strong>
+Tap "Forgot PIN?" and confirm with the phone's fingerprint or face unlock to set a new PIN · if the phone has none set up, clear SlipStream's storage in the phone's settings, then restore from a backup file.</div>
+<a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="plans"><h2><span class="ico">⭐</span>Plans<a class="anchor" href="#plans" aria-label="link">#</a></h2>
+<p>Manual recording, the summary and all basic features are unlimited on every plan · see your current plan in <span class="ui">Settings › My plan</span>.</p>
+<table class="tiers">
+<tr><th>Plan</th><th>Read receipts</th><th>Statement Check</th></tr>
+<tr><td>Free</td><td>Limited per day</td><td>—</td></tr>
+<tr><td>Silver (one-time)</td><td>Unlimited</td><td>—</td></tr>
+<tr><td>Gold (one-time)</td><td>Unlimited</td><td>✓</td></tr>
+</table>
+<p class="meta">During pre-launch testing everyone can use every feature · Silver owners can upgrade to Gold · prices are shown in Google Play.</p>
+<a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="faq"><h2><span class="ico">❓</span>Frequently asked questions<a class="anchor" href="#faq" aria-label="link">#</a></h2><details><summary>Is my data sent anywhere?</summary><p>No. The app has no internet permission; all data stays on your device and receipts/statements are read on-device. See the <a href="/slipstream/privacy/#en">privacy policy</a>.</p></details><details><summary>Will I lose my data when I change phones or reinstall?</summary><p>The app does not back up to the cloud automatically. <a href="#backup">Back up</a>, keep the .ssbackup file somewhere safe, then restore it on the new phone.</p></details><details><summary>I forgot my backup password</summary><p>The backup cannot be restored: it is encrypted with a password only you know, and the developer cannot open it either.</p></details><details><summary>I forgot my app-lock PIN</summary><p>See <a href="#lock">App lock</a>.</p></details><details><summary>A receipt was read wrongly or not at all</summary><p>Tap the text boxes on the receipt image to choose the right value for each field, and edit any field before saving. Once saved, the app remembers next time. Use receipts saved directly from your banking app rather than resized screenshots.</p></details><details><summary>Which banks are supported?</summary><p>Mainly transfer receipts from Thai banking and e-wallet apps. The app isn't tied to one bank's layout; it learns where each value sits from receipts you confirm.</p></details><details><summary>Delete all my data</summary><p>Settings › Reset data and start over, or uninstall the app. Backup or CSV files you saved yourself must be deleted from where you stored them.</p></details><a class="totop" href="#top">↑ Back to top</a></section><section class="topic" id="contact"><h2><span class="ico">✉️</span>Contact<a class="anchor" href="#contact" aria-label="link">#</a></h2><div class="card hl"><p style="margin:0">Email: <a href="mailto:contact@agenticmove.in.th?subject=SlipStream"><strong>contact@agenticmove.in.th</strong></a><br>
+<span class="meta">When reporting a problem, include your phone model and the version shown under About in Settings · <strong>please don't send real receipt images or your account numbers</strong></span></p></div></section>
+</main>
+<footer><div class="in">
+  © 2026 <a href="/">Agentic Move</a> · <a href="/slipstream/">SlipStream</a> · <a href="/slipstream/privacy/">Privacy policy</a>
+</div></footer>
+<script>
+// สลับภาษาแล้วไปหัวข้อเดิม
+var s=document.getElementById('switch');s.addEventListener('click',function(){s.href=s.href.split('#')[0]+location.hash});
+</script>
+</body>
+</html>
