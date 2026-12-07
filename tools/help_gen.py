@@ -145,6 +145,8 @@ S.append(('slipstream', '✨', {
 <li>แอปเลือกชนิดให้จากเลขบัญชีบนสลิป: บัญชีของคุณเป็นผู้โอน = รายจ่าย · เป็นผู้รับ = รายรับ · ทั้งสองฝั่ง = โอนเงิน</li>
 <li>ตรวจทุกช่อง ถ้าอ่านผิด <strong>แตะกรอบข้อความบนรูป</strong> เพื่อเลือกค่าที่ถูกเอง แล้วกด {ui('บันทึก')} — แอปไม่บันทึกเองโดยคุณไม่กด</li>
 </ol>
+<div class="note"><strong>⚠ แอปอาจอ่านข้อความผิดพลาดได้</strong>
+การอ่านจากรูปภาพมีโอกาสผิด เช่น ตัวเลข ชื่อ หรือวันที่ กรุณาตรวจสอบข้อมูลทุกช่องอีกครั้งก่อนกดบันทึก</div>
 <p><strong>แอปเรียนรู้จากที่คุณยืนยัน</strong>: ครั้งต่อไปที่เจอเลขบัญชีเดิม แอปเติมผู้รับ ชื่อรายการ และประเภทให้ตามที่บันทึกล่าสุด และจำตำแหน่งบรรทัดของสลิปแต่ละแบบ</p>
 <div class="note"><strong>กันบันทึกซ้ำ</strong>
 ถ้าเลขอ้างอิงบนสลิปเคยบันทึกแล้ว หรือมีรายการยอด วันที่ และบัญชีตรงกัน แอปจะเตือนพร้อมชื่อไฟล์สลิปของรายการนั้นให้เทียบ</div>
@@ -159,6 +161,8 @@ S.append(('slipstream', '✨', {
 <li>The type comes from the account numbers on the receipt: your account sends = expense · receives = income · both = transfer</li>
 <li>Check every field. If something is wrong, <strong>tap a text box on the image</strong> to choose the right value, then tap {ui('Save')} — nothing is saved until you do</li>
 </ol>
+<div class="note"><strong>⚠ The app can misread text</strong>
+Reading from an image can go wrong — numbers, names or dates. Please check every field again before you tap Save.</div>
 <p><strong>It learns from what you confirm</strong>: next time the same account number appears, the payee, item and category you saved last are filled in, and the line layout of each receipt style is remembered.</p>
 <div class="note"><strong>Duplicate warning</strong>
 If the receipt's reference number was recorded before, or a transaction has the same amount, date and account, the app warns you and shows that transaction's receipt file name so you can compare.</div>
@@ -258,7 +262,7 @@ S.append(('plans', '⭐', {
 <tr><th>แพ็กเกจ</th><th>อ่านสลิป</th><th>ตรวจสอบ statement</th></tr>
 <tr><td>ฟรี</td><td>จำกัดจำนวนต่อวัน</td><td>—</td></tr>
 <tr><td>Silver (ซื้อครั้งเดียว)</td><td>ไม่จำกัด</td><td>—</td></tr>
-<tr><td>Gold (ซื้อครั้งเดียว)</td><td>ไม่จำกัด</td><td>✓</td></tr>
+<tr><td>Gold (ซื้อครั้งเดียว)</td><td>ไม่จำกัด</td><td>ไม่จำกัด</td></tr>
 </table>
 <p class="meta">ช่วงทดสอบก่อนเปิดตัว ทุกคนใช้ได้ทุกฟีเจอร์ · คนที่มี Silver อัปเกรดเป็น Gold ได้ · ราคาแสดงใน Google Play</p>
 '''),
@@ -268,7 +272,7 @@ S.append(('plans', '⭐', {
 <tr><th>Plan</th><th>Read receipts</th><th>Statement Check</th></tr>
 <tr><td>Free</td><td>Limited per day</td><td>—</td></tr>
 <tr><td>Silver (one-time)</td><td>Unlimited</td><td>—</td></tr>
-<tr><td>Gold (one-time)</td><td>Unlimited</td><td>✓</td></tr>
+<tr><td>Gold (one-time)</td><td>Unlimited</td><td>Unlimited</td></tr>
 </table>
 <p class="meta">During pre-launch testing everyone can use every feature · Silver owners can upgrade to Gold · prices are shown in Google Play.</p>
 '''),
