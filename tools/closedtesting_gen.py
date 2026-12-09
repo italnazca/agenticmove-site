@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""สร้างหน้าชวนผู้ทดสอบ /slipstream/test/ (ไทย) และ /slipstream/test/en/ (อังกฤษ)
+"""สร้างหน้าชวนผู้ทดสอบ /slipstream/closedtesting/ (ไทย) และ /slipstream/closedtesting/en/ (อังกฤษ)
 รัน: python3 -X utf8 tools/test_gen.py "$PWD"
-ภาพอยู่ใน slipstream/test/img/ (แคปจาก emulator · ปิดชื่อ/อีเมลบัญชีทดสอบแล้ว) · ภาพที่ยังไม่มี = ไม่แสดง
+ภาพอยู่ใน slipstream/closedtesting/img/ (แคปจาก emulator · ปิดชื่อ/อีเมลบัญชีทดสอบแล้ว) · ภาพที่ยังไม่มี = ไม่แสดง
 """
 import sys, os
 
@@ -19,7 +19,7 @@ def ui(t):
 def shots(img_prefix, *items):
     figs = []
     for cap, f in items:
-        if os.path.exists(os.path.join(SITE, 'slipstream/test/img', f)):
+        if os.path.exists(os.path.join(SITE, 'slipstream/closedtesting/img', f)):
             figs.append(f'<figure><img src="{img_prefix}img/{f}" alt="{cap}" loading="lazy"><figcaption>{cap}</figcaption></figure>')
     return f'<div class="shot">{"".join(figs)}</div>' if figs else ''
 
@@ -98,7 +98,7 @@ def page(lang):
     body.append(f'''<section class="topic" id="faq"><h2><span class="ico">❓</span>{T('ติดปัญหา?', 'Stuck?')}</h2>{faq_html}
 <p>{T('ยังไม่ได้ / มีคำแนะนำ: ', 'Still stuck, or have feedback? ')}<a href="mailto:{EMAIL}">{EMAIL}</a></p></section>''')
 
-    other = '/slipstream/test/en/' if th else '/slipstream/test/'
+    other = '/slipstream/closedtesting/en/' if th else '/slipstream/closedtesting/'
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -134,7 +134,7 @@ function op(){{var d=location.hash&&document.querySelector(location.hash);if(d&&
 '''
 
 
-for lang, path in (('th', 'slipstream/test/index.html'), ('en', 'slipstream/test/en/index.html')):
+for lang, path in (('th', 'slipstream/closedtesting/index.html'), ('en', 'slipstream/closedtesting/en/index.html')):
     full = os.path.join(SITE, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, 'w', encoding='utf8') as f:
