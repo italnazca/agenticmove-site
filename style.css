@@ -71,3 +71,12 @@ footer .in{padding-top:20px;padding-bottom:20px}
 table.tiers{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
 table.tiers th,table.tiers td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left;vertical-align:top}
 table.tiers th{color:var(--muted);font-weight:600}
+/* หน้าชวนผู้ทดสอบ /slipstream/test/ */
+.bigbtn{display:block;text-align:center;background:var(--primary);color:var(--card);font-weight:700;font-size:18px;padding:15px 18px;border-radius:14px;text-decoration:none;margin:12px 0 6px}
+.bigbtn:hover{filter:brightness(1.08)}
+.help h2 .ico.num{background:var(--primary);color:var(--card);font-weight:800}
+.tester .note ul{margin:6px 0 0;padding-left:20px}
+.tester details{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--card)}
+.tester summary{cursor:pointer;font-weight:600}
+.tester details ol{padding-left:20px}
+.tester .note li strong{display:inline;margin:0}
