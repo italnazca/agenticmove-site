@@ -80,3 +80,7 @@ table.tiers th{color:var(--muted);font-weight:600}
 .tester summary{cursor:pointer;font-weight:600}
 .tester details ol{padding-left:20px}
 .tester .note li strong{display:inline;margin:0}
+.tester .titlerow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tester .titlerow h1{margin-bottom:8px}
+.appinfo{display:inline-flex;align-items:center;gap:5px;font-size:13px;text-decoration:none;color:var(--muted);white-space:nowrap}
+.appinfo:hover{color:var(--primary)}
