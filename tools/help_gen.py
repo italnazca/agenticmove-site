@@ -216,6 +216,45 @@ S.append(('summary', '📊', {
 '''),
 }))
 
+S.append(('forecast', '📅', {
+ 'th': ('คาดการณ์รายรับ/รายจ่ายล่วงหน้า', f'''
+<p>ตั้งเตือนรายการที่จ่ายหรือรับซ้ำ <strong>ทุกเดือน</strong> หรือ <strong>ทุกปี</strong> (เช่น ค่าไฟ ค่าเน็ต เงินเดือน ประกันรถ ภาษี) แล้วดูล่วงหน้าในปฏิทินท้ายหน้า {ui('สรุป')} พร้อมแจ้งเตือนในวันที่ครบกำหนด</p>
+<ol class="steps">
+<li>ในหน้าหลักหรือหน้ารายการ <strong>ปัดรายจ่ายหรือรายรับไปทางซ้าย</strong> แล้วแตะปุ่มกระดิ่ง (ปุ่มลบยังอยู่ขวาสุด · โอนเงินตั้งเตือนไม่ได้)</li>
+<li>เลือกทุก {ui('เดือน')} แล้วเลือกวันที่ หรือทุก {ui('ปี')} แล้วเลือกเดือนและวันที่ · ค่าเริ่มต้นเป็นวันเดียวกับวันที่ของรายการ</li>
+<li>กด {ui('บันทึก')} · ครั้งแรกแอปจะขอสิทธิ์แจ้งเตือน (ไม่อนุญาตก็ยังแสดงในปฏิทิน)</li>
+</ol>
+{shots(('ปัดรายการ แล้วแตะกระดิ่ง', 'recurring-swipe.jpg'), ('ทุกเดือน: เลือกวันที่', 'recurring-dialog.jpg'), ('ทุกปี: เลือกเดือนและวันที่', 'recurring-yearly.jpg'))}
+<p><strong>ปฏิทิน</strong> ในหน้าสรุปแสดงทีละเดือน (ลูกศร ‹ › เปลี่ยนเดือน) · ช่องแต่ละวันแสดงยอดรวมแบบย่อ <span style="color:#c62828">สีแดง = ต้องจ่าย</span> <span style="color:#2e7d32">สีเขียว = จะได้รับ</span> (เช่น 1.5K = 1,500) · หลายรายการในวันเดียวกันรวมเป็นยอดจ่าย 1 ค่า ยอดรับ 1 ค่า · บรรทัดบนบอกยอดรวมทั้งเดือน</p>
+<p>แตะวันที่ เพื่อดูว่ามีรายการอะไร จ่ายหรือรับเท่าไร · แตะรายการ เพื่อเปลี่ยนวัน/รอบ หรือ {ui('ยกเลิกการเตือน')} · ปัดรายการเดิมแล้วแตะกระดิ่งอีกครั้งก็เปิดค่าเดิมได้เหมือนกัน</p>
+{shots(('ปฏิทินในหน้าสรุป', 'forecast-calendar.jpg'), ('แตะวัน ดูรายละเอียด', 'forecast-day.jpg'))}
+<div class="note"><strong>วันที่ 29–31</strong>
+เดือนที่ไม่มีวันนั้น แอปเตือนวันสุดท้ายของเดือนแทน เช่น ตั้งวันที่ 31 → เดือนกุมภาพันธ์เตือนวันที่ 28 (หรือ 29)</div>
+<div class="note"><strong>แจ้งเตือน</strong>
+เวลา 9:00 น. ของวันที่ครบกำหนด วันละครั้ง รวมทุกรายการของวันนั้น · หน้าจอล็อกแสดงแค่จำนวนรายการ ไม่แสดงชื่อหรือยอดเงิน · แตะแจ้งเตือนแล้วเปิดปฏิทินในหน้าสรุป</div>
+<p>แอปไม่บันทึกรายการให้อัตโนมัติ เมื่อจ่ายหรือรับจริงแล้วให้บันทึกเองตามปกติ (หรือจากสลิป) · หัวข้อ <strong>รายจ่ายประจำ</strong> ใต้ปฏิทินเป็นคนละส่วนกัน — แอปหาเองจากประวัติ (ผู้รับ/ผู้จ่ายที่มีรายการอย่างน้อย 3 จาก 6 เดือน) ไม่ต้องตั้งค่าอะไร</p>
+<p class="meta">ลบรายการต้นทางแล้ว การเตือนยังอยู่ · การเตือนอยู่ในไฟล์สำรองด้วย</p>
+'''),
+ 'en': ('Expected income & expenses ahead', f'''
+<p>Set reminders for payments you make or receive <strong>every month</strong> or <strong>every year</strong> (electricity, internet, salary, car insurance, tax…) and see them ahead of time in a calendar at the bottom of {ui('Summary')}, with a notification on the due day.</p>
+<ol class="steps">
+<li>On Home or in the transaction list, <strong>swipe an expense or income to the left</strong> and tap the bell (delete stays on the far right · transfers can't have reminders)</li>
+<li>Choose every {ui('Month')} and pick the day, or every {ui('Year')} and pick the month and day · it starts on the same day as the transaction</li>
+<li>Tap {ui('Save')} · the first time, the app asks for notification permission (if you say no, reminders still show in the calendar)</li>
+</ol>
+{shots(('Swipe, then tap the bell', 'recurring-swipe.jpg'), ('Monthly: pick the day', 'recurring-dialog.jpg'), ('Yearly: pick month and day', 'recurring-yearly.jpg'))}
+<p>The <strong>calendar</strong> on Summary shows one month at a time (‹ › to change month) · each day shows a short total, <span style="color:#c62828">red = to pay</span>, <span style="color:#2e7d32">green = to receive</span> (e.g. 1.5K = 1,500) · several items on one day add up to one pay total and one receive total · the line on top shows the month's totals.</p>
+<p>Tap a day to see which items are due and how much · tap an item to change its day or cycle, or to {ui('Stop reminding')} · swiping the same transaction and tapping the bell again opens it too.</p>
+{shots(('Calendar on Summary', 'forecast-calendar.jpg'), ('Tap a day for details', 'forecast-day.jpg'))}
+<div class="note"><strong>Days 29–31</strong>
+In months without that day, the reminder falls on the last day of the month — e.g. day 31 → 28 (or 29) February.</div>
+<div class="note"><strong>Notifications</strong>
+At 9:00 on the due day, once a day, covering all of that day's items · the lock screen shows only how many items are due — no names or amounts · tapping it opens the calendar on Summary.</div>
+<p>The app never records transactions for you: when you actually pay or get paid, record it as usual (or from the receipt) · <strong>Recurring payments</strong> below the calendar is a different section — the app finds those itself from your history (payees/payers with a transaction in at least 3 of the last 6 months), nothing to set up.</p>
+<p class="meta">Deleting the original transaction keeps the reminder · reminders are included in backup files.</p>
+'''),
+}))
+
 S.append(('backup', '💾', {
  'th': ('สำรองและกู้คืนข้อมูล', f'''
 <p>ข้อมูลอยู่ในเครื่องนี้เท่านั้น แอปไม่สำรองขึ้นคลาวด์ให้ <strong>สำรองเองเป็นระยะ</strong> ที่ {ui('ตั้งค่า › สำรองและกู้คืนข้อมูล')} (หัวข้อบนสุด สีบอกว่าสำรองล่าสุดเมื่อไร)</p>
